@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acuerdo de Confidencialidad y Seguridad de la Información</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 700px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #007bff;
+            text-align: center;
+            margin-bottom: 25px;
+            border-bottom: 3px solid #007bff;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #343a40;
+            margin-top: 20px;
+        }
+        label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+            color: #495057;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ced4da;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        .clausula {
+            margin-bottom: 15px;
+            padding-left: 15px;
+            border-left: 3px solid #28a745;
+        }
+        .firma-box {
+            margin-top: 30px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            text-align: center;
+        }
+        canvas {
+            border: 2px dashed #6c757d;
+            cursor: crosshair;
+            background-color: #fff;
+            margin-bottom: 10px;
+        }
+        button {
+            padding: 12px 25px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+            width: 100%;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        .btn-clear {
+            background-color: #dc3545;
+            width: auto;
+            padding: 5px 10px;
+            margin-top: 5px;
+            font-size: 14px;
+        }
+        .btn-clear:hover {
+            background-color: #c82333;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Acuerdo de Confidencialidad y Seguridad de la Información</h1>
+
+    <form id="acuerdoForm">
+        
+        <div class="section">
+            <label for="empleadoNombre">Nombre del Empleado:</label>
+            <input type="text" id="empleadoNombre" required>
+
+            <label for="empleadoCargo">Cargo:</label>
+            <input type="text" id="empleadoCargo" required>
+        </div>
+        
+        <hr>
+
+        <h2>Cláusulas de Confidencialidad</h2>
+        <div class="clausula">
+            <p>El empleado reconoce que durante el desempeño de sus funciones en **EcoShop**, tendrá acceso a **información confidencial y sensible**. Esta información no podrá ser divulgada ni utilizada para fines distintos a los permitidos por EcoShop.</p>
+        </div>
+        <div class="clausula">
+            <p>Cualquier violación de la confidencialidad será tratada de acuerdo con las políticas internas y la legislación vigente.</p>
+        </div>
+
+        <h2>Acceso a Sistemas</h2>
+        <div class="clausula">
+            <p>El empleado se compromete a utilizar sus **credenciales de acceso de manera segura**, y a **no compartirlas** con terceros.</p>
+        </div>
+        <div class="clausula">
+            <p>El acceso a los sistemas será limitado y basado en las políticas de **control de acceso** de EcoShop, alineadas con **ISO 27001** y **NIST CSF**.</p>
+        </div>
+
+        <h2>Aceptación de Responsabilidades</h2>
+        <div class="clausula">
+            <p>El empleado acepta cumplir con las políticas de **seguridad de la información** de EcoShop, incluyendo el uso adecuado de recursos tecnológicos y la participación en capacitaciones sobre ciberseguridad.</p>
+        </div>
+
+        <hr>
+
+        <div class="firma-box">
+            <label>Firma del Empleado:</label>
+            <canvas id="canvasFirma" width="400" height="120"></canvas>
+            <button type="button" class="btn-clear" onclick="clearCanvas('canvasFirma')">Limpiar Firma</button>
+        </div>
+        
+        <label for="fechaFirma" style="margin-top: 20px;">Fecha:</label>
+        <input type="text" id="fechaFirma" placeholder="DD/MM/AAAA" required>
+
+        <button type="submit">Acepto y Firmo el Acuerdo</button>
+
+    </form>
+</div>
+
+<script>
+    const canvas = document.getElementById('canvasFirma');
+    const ctx = canvas.getContext('2d');
+    let isDrawing = false;
+
+    // Configuración del estilo de la línea de firma
+    ctx.strokeStyle = '#000000';
+    ctx.lineWidth = 3;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    // Función auxiliar para obtener coordenadas relativas al canvas
+    function getCoords(e) {
+        const rect = canvas.getBoundingClientRect();
+        // Soporte para mouse y touch
+        const clientX = e.clientX || (e.touches && e.touches[0].clientX);
+        const clientY = e.clientY || (e.touches && e.touches[0].clientY);
+        
+        return {
+            x: clientX - rect.left,
+            y: clientY - rect.top
+        };
+    }
+
+    // Eventos de Mouse/Lápiz
+    canvas.addEventListener('mousedown', (e) => {
+        isDrawing = true;
+        const coords = getCoords(e);
+        ctx.beginPath();
+        ctx.moveTo(coords.x, coords.y);
+        e.preventDefault();
+    });
+
+    canvas.addEventListener('mousemove', (e) => {
+        if (!isDrawing) return;
+        const coords = getCoords(e);
+        ctx.lineTo(coords.x, coords.y);
+        ctx.stroke();
+        e.preventDefault();
+    });
+
+    canvas.addEventListener('mouseup', () => {
+        isDrawing = false;
+        ctx.closePath();
+    });
+
+    canvas.addEventListener('mouseleave', () => {
+        isDrawing = false;
+    });
+
+    // Eventos Táctiles (para dispositivos móviles)
+    canvas.addEventListener('touchstart', (e) => {
+        isDrawing = true;
+        const coords = getCoords(e);
+        ctx.beginPath();
+        ctx.moveTo(coords.x, coords.y);
+        e.preventDefault();
+    });
+
+    canvas.addEventListener('touchmove', (e) => {
+        if (!isDrawing) return;
+        const coords = getCoords(e);
+        ctx.lineTo(coords.x, coords.y);
+        ctx.stroke();
+        e.preventDefault();
+    });
+
+    canvas.addEventListener('touchend', () => {
+        isDrawing = false;
+        ctx.closePath();
+    });
+    
+    // Función para limpiar el canvas (botón "Limpiar Firma")
+    function clearCanvas(canvasId) {
+        const canvas = document.getElementById(canvasId);
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+    window.clearCanvas = clearCanvas; // Hacer accesible globalmente
+
+    // Función auxiliar para verificar si el canvas está vacío
+    function isCanvasEmpty(canvas) {
+        const blank = document.createElement('canvas');
+        blank.width = canvas.width;
+        blank.height = canvas.height;
+        return canvas.toDataURL() === blank.toDataURL();
+    }
+
+    // Manejo del envío del formulario
+    document.getElementById('acuerdoForm').addEventListener('submit', function(e) {
+        e.preventDefault(); // Evita el envío tradicional de la página
+
+        // 1. Validar que la firma no esté vacía
+        if (isCanvasEmpty(canvas)) {
+            alert('🚫 Por favor, firme el acuerdo antes de continuar.');
+            return;
+        }
+
+        // 2. Recopilar datos (simulación)
+        const nombre = document.getElementById('empleadoNombre').value;
+        const cargo = document.getElementById('empleadoCargo').value;
+        const fecha = document.getElementById('fechaFirma').value;
+        
+        // La firma se convierte a Base64 para ser enviada a un servidor
+        const firmaDataURL = canvas.toDataURL('image/png');
+
+        // SIMULACIÓN de Envío de Datos a un servidor
+        console.log('--- Acuerdo Recopilado ---');
+        console.log('Empleado:', nombre);
+        console.log('Cargo:', cargo);
+        console.log('Fecha:', fecha);
+        // console.log('Firma (Base64):', firmaDataURL.substring(0, 100) + '...'); 
+
+        // 3. Notificación de éxito
+        alert('✅ Acuerdo de Confidencialidad de ' + nombre + ' registrado con éxito.\n¡Este sería el punto donde los datos se enviarían y almacenarían en el servidor!');
+        
+        // Limpiar el formulario si se desea
+        // e.target.reset();
+        // clearCanvas('canvasFirma');
+    });
+</script>
+
+</body>
+</html>
